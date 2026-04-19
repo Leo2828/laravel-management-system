@@ -36,9 +36,9 @@ class UpdateUserRequest extends FormRequest
         }
 
         return [
-            "name" => "required",
+            "username" => "required|alpha_dash|unique:users->ignore($userId)",
             "email" => "required|email|unique:users,email,{$userId}",
-            // "password" => "required",
+            "password" => "nullable|string",
         ];
     }
 }

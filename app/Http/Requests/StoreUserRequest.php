@@ -23,7 +23,7 @@ class StoreUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => "required",
+            "username" => "required|alpha_dash|unique:users",
             "email" => "required|email|unique:users,email",
             "password" => "required",
         ];

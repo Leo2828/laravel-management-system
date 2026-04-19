@@ -32,22 +32,17 @@ class AuthController extends Controller
 
     public function login(Request $request): JsonResponse
     {
-        // Recuperar o email e a senha
         $userData = $request->only('email', 'password');
 
-        // Validar o email e a senha
         if(!Auth::attempt($userData)) {
             return response()->json([
                 'message' => 'Login failed!'
             ], 401);
         }
 
-        // Pegar os dados do usuário
         $user = Auth::user();
 
-        // Criar o token
         $token = $user->createToken('api-token')->plainTextToken;
-
 
         return response()->json([
             'user' => $user,
@@ -55,10 +50,10 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout(User $user): JsonResponse
+    public function logout(Request $request): JsonResponse
     {
         try{
-            $user->tokens()->delete();
+            $request->user()->tokens()->delete();
 
             return response()->json([
                 'status' => true,
