@@ -14,7 +14,13 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $user = User::find($this->route('user'));
+
+        if (!$user) {
+            return false;
+        }
+
+        return $this->user()->can('update', $user);
     }
 
     /**
@@ -36,7 +42,7 @@ class UpdateUserRequest extends FormRequest
         }
 
         return [
-            "username" => "required|alpha_dash|unique:users->ignore($userId)",
+            "username" => "required|alpha_dash|unique:users,username,$userId",
             "email" => "required|email|unique:users,email,{$userId}",
             "password" => "nullable|string",
         ];

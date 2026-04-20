@@ -61,6 +61,10 @@ class UserController extends Controller
      */
     public function destroy(string $id): JsonResponse
     {
+        $user = User::findOrFail($id);
+
+        $this->authorize('delete', $user);
+
         try {
             $removedUser = User::destroy($id);
             if (!$removedUser) {
