@@ -12,7 +12,7 @@ class UserPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return $user->is_admin;
     }
 
     /**
@@ -34,17 +34,17 @@ class UserPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, User $model): bool
+    public function update(User $authUser, User $targetUser): bool
     {
-        return $user->id === $model->id;
+        return $authUser->id === $targetUser->id;
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, User $model): bool
+    public function delete(User $authUser, User $targetUser): bool
     {
-        return $user->id === $model->id;
+        return $authUser->id === $targetUser->id || $authUser->is_admin;
     }
 
     /**

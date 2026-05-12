@@ -19,9 +19,10 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'username' => 'TestUser',
-            'email' => 'test@example.com',
+            'username' => 'admin',
+            'email' => 'admin@admin.com',
             'password' => Hash::make('123456'),
+            'is_admin' => true,
         ]);
     }
 }

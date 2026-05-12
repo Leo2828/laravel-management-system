@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Http\Requests\UpdateUserRequest;
-use Exception;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Http\Resources\UserResource;
 
 class UserController extends Controller
 {
@@ -15,6 +15,7 @@ class UserController extends Controller
      */
     public function index(): JsonResponse
     {
+        $this->authorize('viewAny', User::class);
         $users = User::all();
         return response()->json($users, 200);
     }
@@ -22,59 +23,38 @@ class UserController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id): JsonResponse
+    public function show(User $user)
     {
-        try {
-            $users = User::findOrFail($id);
-            return response()->json($users, 201);
-        } catch(\Exception $ex) {
-            return response()->json([
-                'message' => 'User search failed!'
-            ], 404);
-        }
-
+        return new UserResource($user);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, string $id): JsonResponse
+    public function update(UpdateUserRequest $request, User $user): JsonResponse
     {
+        $this->authorize('update', $user);
+
         $userData = $request->validated();
 
-        try {
-            $user = User::findOrFail($id);
-            $user->update($userData);
-            $user->password = Hash::make(123);
-            $user->save();
-
-            return response()->json($user, 200);
-        } catch(\Exception $ex) {
-            return response()->json([
-                'message' => 'User update failed!'
-            ], 400);
+        if (isset($userData['password'])) {
+            $userData['password'] = Hash::make($userData['password']);
         }
+
+        $user->update($userData);
+
+        return response()->json($user);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id): JsonResponse
+    public function destroy(User $user): JsonResponse
     {
-        $user = User::findOrFail($id);
-
         $this->authorize('delete', $user);
 
-        try {
-            $removedUser = User::destroy($id);
-            if (!$removedUser) {
-                throw new Exception();
-            }
-            return response()->json(null, 204);
-        } catch(\Exception $ex) {
-            return response()->json([
-                'message' => 'User delete failed!'
-            ], 400);
-        }
+        $user->delete();
+
+        return response()->json(null, 204);
     }
 }

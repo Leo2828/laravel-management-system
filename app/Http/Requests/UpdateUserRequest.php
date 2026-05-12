@@ -14,13 +14,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        $user = User::find($this->route('user'));
-
-        if (!$user) {
-            return false;
-        }
-
-        return $this->user()->can('update', $user);
+        return true;
     }
 
     /**
@@ -30,21 +24,12 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        $userId = $this->route()->parameter('user');
-
-        try {
-            User::findOrFail($userId);
-        } catch (ModelNotFoundException $e) {
-            abort(response()->json([
-                'message' => 'User not found!',
-                'status' => false
-            ], 404));
-        }
+        $userId = $this->route('user')->id;
 
         return [
-            "username" => "required|alpha_dash|unique:users,username,$userId",
-            "email" => "required|email|unique:users,email,{$userId}",
-            "password" => "nullable|string",
+            "username" => "sometimes|alpha_dash|unique:users,username,$userId",
+            "email" => "sometimes|email|unique:users,email,{$userId}",
+            "password" => "sometimes|string",
         ];
     }
 }

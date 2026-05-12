@@ -13,8 +13,9 @@ class BoardController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(User $user): JsonResponse
+    public function index(): JsonResponse
     {
+        $user = auth()->user();
         $boards = $user->boards;
         return response()->json($boards, 200);
     }

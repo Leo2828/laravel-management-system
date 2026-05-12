@@ -25,14 +25,14 @@ class AuthController extends Controller
             return response()->json($user, 200);
         } catch(\Exception $ex) {
             return response()->json([
-                'message' => 'User register failed!'
+                'message' => 'User registration failed!'
             ], 400);
         }
     }
 
     public function login(Request $request): JsonResponse
     {
-        $userData = $request->only('email', 'password');
+        $userData = $request->only(['email', 'password']);
 
         if(!Auth::attempt($userData)) {
             return response()->json([
