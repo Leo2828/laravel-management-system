@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBoardRequest;
+use App\Http\Requests\UpdateBoardRequest;
 use Illuminate\Http\Request;
 use App\Models\Board;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class BoardController extends Controller
@@ -15,7 +17,7 @@ class BoardController extends Controller
      */
     public function index(): JsonResponse
     {
-        $user = auth()->user();
+        $user = Auth::user();
         $boards = $user->boards;
         return response()->json($boards, 200);
     }
@@ -23,9 +25,10 @@ class BoardController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreBoardRequest $request, User $user)
+    public function store(StoreBoardRequest $request)
     {
         $boardData = $request->validated();
+        $user = Auth::user();
         $userId = $user->id;
 
         try {
@@ -45,24 +48,29 @@ class BoardController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Board $board): JsonResponse
     {
-        //
+        $this->authorize('view', $board);
+        return response()->json($board);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateBoardRequest $request, Board $board): JsonResponse
     {
-        //
+        $this->authorize('update', $board);
+        $board->update($request->validated());
+        return response()->json($board);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Board $board): JsonResponse
     {
-        //
+        $this->authorize('delete', $board);
+        $board->delete();
+        return response()->json(null, 204);
     }
 }

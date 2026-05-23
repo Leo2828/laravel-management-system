@@ -6,7 +6,6 @@ use App\Models\User;
 use App\Http\Requests\UpdateUserRequest;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use App\Http\Resources\UserResource;
 
 class UserController extends Controller
 {
@@ -25,7 +24,8 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        return new UserResource($user);
+        $this->authorize('view', $user);
+        return response()->json($user);
     }
 
     /**

@@ -17,7 +17,10 @@ Route::prefix('v1')->group(function () {
     Route::group(['middleware' => ['auth:sanctum']], function(){
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::apiResource('users', UserController::class)->except(['store']);
-        Route::apiResource('users.boards', BoardController::class);
+        Route::apiResource('users.boards', BoardController::class)->only(['index', 'store']);
+        Route::get('/boards/{board}/{slug}', [BoardController::class, 'show']);
+        Route::patch('/boards/{board}/{slug}',[BoardController::class, 'update']);
+        Route::delete('/boards/{board}/{slug}',[BoardController::class, 'destroy']);
         Route::apiResource('columns', ColumnController::class);
         Route::apiResource('cards', CardController::class);
     });

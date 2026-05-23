@@ -10,17 +10,17 @@ class UserPolicy
     /**
      * Determine whether the user can view any models.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(User $authUser): bool
     {
-        return $user->is_admin;
+        return $authUser->is_admin;
     }
 
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, User $model): bool
+    public function view(User $authUser, User $targetUser): bool
     {
-        return false;
+        return $authUser->id === $targetUser->id;
     }
 
     /**
