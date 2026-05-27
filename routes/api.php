@@ -21,7 +21,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/boards/{board}/{slug}', [BoardController::class, 'show']);
         Route::patch('/boards/{board}/{slug}',[BoardController::class, 'update']);
         Route::delete('/boards/{board}/{slug}',[BoardController::class, 'destroy']);
-        Route::apiResource('columns', ColumnController::class);
-        Route::apiResource('cards', CardController::class);
+        Route::apiResource('users.boards', BoardController::class);
+        Route::apiResource('boards.columns', ColumnController::class)->except(['index']);
+        Route::apiResource('columns.cards', CardController::class)->except(['index']);
     });
 });

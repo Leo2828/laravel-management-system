@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Card;
 use App\Models\User;
+use App\Models\Column;
 use Illuminate\Auth\Access\Response;
 
 class CardPolicy
@@ -21,15 +22,15 @@ class CardPolicy
      */
     public function view(User $user, Card $card): bool
     {
-        return false;
+        return $user->id === $card->column->board->user_id;
     }
 
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user, Column $column): bool
     {
-        return false;
+        return $user->id === $column->board->user_id;
     }
 
     /**
@@ -37,7 +38,7 @@ class CardPolicy
      */
     public function update(User $user, Card $card): bool
     {
-        return false;
+        return $user->id === $card->column->board->user_id;
     }
 
     /**
@@ -45,7 +46,7 @@ class CardPolicy
      */
     public function delete(User $user, Card $card): bool
     {
-        return false;
+        return $user->id === $card->column->board->user_id;
     }
 
     /**

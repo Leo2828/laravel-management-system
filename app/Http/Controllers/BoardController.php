@@ -25,7 +25,7 @@ class BoardController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreBoardRequest $request)
+    public function store(StoreBoardRequest $request): JsonResponse
     {
         $boardData = $request->validated();
         $user = Auth::user();

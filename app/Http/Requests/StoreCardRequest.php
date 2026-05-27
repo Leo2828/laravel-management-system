@@ -12,7 +12,7 @@ class StoreCardRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class StoreCardRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => "sometimes",
+            'description' => "sometimes",
+            'position' => "sometimes",
         ];
     }
 }

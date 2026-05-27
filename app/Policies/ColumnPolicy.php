@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Column;
 use App\Models\User;
+use App\Models\Board;
 use Illuminate\Auth\Access\Response;
 
 class ColumnPolicy
@@ -21,15 +22,15 @@ class ColumnPolicy
      */
     public function view(User $user, Column $column): bool
     {
-        return false;
+        return $user->id === $column->board->user_id;
     }
 
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user, Board $board): bool
     {
-        return false;
+        return $user->id === $board->user_id;
     }
 
     /**
@@ -37,7 +38,7 @@ class ColumnPolicy
      */
     public function update(User $user, Column $column): bool
     {
-        return false;
+        return $user->id === $column->board->user_id;
     }
 
     /**
@@ -45,7 +46,7 @@ class ColumnPolicy
      */
     public function delete(User $user, Column $column): bool
     {
-        return false;
+        return $user->id === $column->board->user_id;
     }
 
     /**
