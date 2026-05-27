@@ -51,6 +51,9 @@ class BoardController extends Controller
     public function show(Board $board): JsonResponse
     {
         $this->authorize('view', $board);
+        $board->load([
+            'columns.cards'
+        ]);
         return response()->json($board);
     }
 
