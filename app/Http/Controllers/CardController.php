@@ -16,7 +16,7 @@ class CardController extends Controller
      */
     public function store(StoreCardRequest $request, Column $column): JsonResponse
     {
-        $this->authorize('create', [Card::class, $column]);
+        
         $cardData = $request->validated();
         $columnId = $column->id;
 

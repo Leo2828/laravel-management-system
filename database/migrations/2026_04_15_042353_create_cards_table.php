@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('column_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->string('description');
-            $table->decimal('position', 10, 2);
+            $table->decimal('position', 10, 2)->default(0);
             $table->timestamps();
         });
     }
