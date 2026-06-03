@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Http\Requests\UpdateUserRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -26,6 +27,11 @@ class UserController extends Controller
     {
         $this->authorize('view', $user);
         return response()->json($user);
+    }
+
+    public function me(Request $request): JsonResponse
+    {
+        return response()->json($request->user());
     }
 
     /**
