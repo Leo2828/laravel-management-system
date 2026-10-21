@@ -16,27 +16,27 @@ function LoginPage() {
     return (
         <section>
             <div>
-            <h1>Login</h1>
+                <h1>Login</h1>
 
-            <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit}>
 
-                <label htmlFor="email">Email: </label>
-                <input type="email" id="email" value={request.email} onChange={(event) => setRequest({ ...request, email: event.target.value })} autoComplete="email" required />
+                    <label htmlFor="email">Email: </label>
+                    <input type="email" id="email" value={request.email} onChange={(event) => setRequest({ ...request, email: event.target.value })} autoComplete="email" required />
 
-                <br />
+                    <br />
 
-                <label htmlFor="password">Password: </label>
-                <input type="password" id="password" value={request.password} onChange={(event) => setRequest({ ...request, password: event.target.value})} autoComplete="current-password" required />
+                    <label htmlFor="password">Password: </label>
+                    <input type="password" id="password" value={request.password} onChange={(event) => setRequest({ ...request, password: event.target.value})} autoComplete="current-password" required />
 
-                <br />
+                    <br />
 
-                <button disabled={isLoading} type="submit">{isLoading ? "Signing in" : "Sign in"}</button>
+                    <button disabled={isLoading} type="submit">{isLoading ? "Signing in" : "Sign in"}</button>
 
-                <p><Link to="/register">Register</Link></p>
+                    <p><Link to="/register">Register</Link></p>
 
-                {error && (<p role='alert'>{error}</p>)}
+                    {error && (<p role="alert">{error}</p>)}
 
-            </form>
+                </form>
             </div>
         </section>
     );
