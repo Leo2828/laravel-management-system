@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from "react"
 import { api } from "../services/api";
 import { useParams } from "react-router-dom";
+import type { Board } from "../types/Board";
+import type { Column } from "../types/Column";
+import type { BoardResponse } from "../types/BoardResponse";
 
 function BoardPage(){
     const { id } = useParams();
     const { name } = useParams();
 
-    const [board, setBoard] = useState<any | null>(null);
+    const [board, setBoard] = useState<Board>({name:'', user_id:0, id:0, columns:[]});
+    // const [column, setColumn] = useState<Column>({board, name:'', board_id:0, id:0});
+    // const [BoardResponse, setBoardResponse] = useState<BoardResponse>({board, columns});
 
     const [columnId, setColumnId] = useState<number | null>(null);
     const [columnEditId, setColumnEditId] = useState<number | null>(null);
@@ -23,20 +28,20 @@ function BoardPage(){
     const [showColumnInput, setShowColumnInput] = useState(false);
 
     useEffect(() => { 
-            async function loadBoardData() {
-                const board = await api.get(`/boards/${id}/${name}`);
+        async function loadBoardData() {
+            const board = await api.get<Board>(`/boards/${id}/${name}`);
 
-                console.log(board.data);
-                setBoard(board.data);
-            }
-    
-            loadBoardData();
-        }, [id, name]);
+            setBoard(board.data);
+        }
+
+        loadBoardData();
+    }, [id, name]);
 
     async function handleColumnSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        const response = await api.post(`/boards/${id}/columns`, {name: columnCreateName, position: 3});
+        const response = await api.post<Board>(`/boards/${id}/columns`, {name: columnCreateName, position: 3});
+        console.log(...board.columns?.);
 
         // setBoard(currentBoard => ({
         //     ...currentBoard,
@@ -90,7 +95,7 @@ function BoardPage(){
         <section>
             <h1>{board.name}</h1>
             <div style={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-                {board.columns.map((column: any) => 
+                {/* {board.columns.map((column: any) => 
                     <div key={column.id} style={{ width: '150px', border: 'red solid 1px', padding: '10px' }}>
                         <h1>{column.name}</h1>
                         <div>
@@ -130,7 +135,7 @@ function BoardPage(){
                             </div>
                         )}
                     </div>
-                )}
+                )} */}
             </div>
             <button type="submit" onClick={() => setShowColumnInput(!showColumnInput)}>Create column</button>
             {showColumnInput && (
